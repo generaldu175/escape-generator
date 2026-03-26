@@ -1,0 +1,88 @@
+<script>
+let round = 0;
+let task = "";
+
+function start() {
+  task = document.getElementById("task").value;
+  round = 1;
+  render();
+}
+
+function render() {
+  const output = document.getElementById("output");
+
+  if (round === 1) {
+    output.innerHTML = `
+      <b>🧠 温柔模式：</b><br><br>
+      你不想做「${task}」其实很正常。<br>
+      很多事情难的不是做，而是开始。<br><br>
+
+      试着想一想：<br>
+      1. 这件事不会消失，只是换个时间回来<br>
+      2. 你现在卡的是“开始”，不是能力<br>
+      3. 你可以只做一点点，比如1分钟<br><br>
+
+      <button onclick="choose(true)">我去做</button>
+      <button onclick="choose(false)">还是不想做</button>
+    `;
+  }
+
+  if (round === 2) {
+    output.innerHTML = `
+      <b>😈 毒舌模式：</b><br><br>
+      你其实不是不想做「${task}」，<br>
+      你是想在没有后果的情况下不做。<br><br>
+
+      但现实是：<br>
+      1. 这件事一定会回来，而且更烦<br>
+      2. 你现在是在把压力往未来转移<br>
+      3. 你明知道做一点会好很多，但你在拖<br><br>
+
+      <button onclick="choose(true)">行吧我做</button>
+      <button onclick="choose(false)">我还是不做</button>
+    `;
+  }
+
+  if (round === 3) {
+    output.innerHTML = `
+      <b>🫀 恳切模式：</b><br><br>
+      我不觉得你懒。<br>
+      我觉得你只是有点累了。<br><br>
+
+      但你也知道，「${task}」这件事你迟早要做。<br><br>
+
+      那我们换个方式：<br>
+      1. 你不用做好，只要开始<br>
+      2. 哪怕30秒<br>
+      3. 做一点点，就已经赢了<br><br>
+
+      <button onclick="choose(true)">好，我去试一下</button>
+      <button onclick="choose(false)">今天真的不做</button>
+    `;
+  }
+}
+
+function choose(doIt) {
+  const output = document.getElementById("output");
+
+  if (doIt) {
+    output.innerHTML = `
+      <b>🎉 去做吧。</b><br><br>
+      做完回来告诉我，给你 +5 ⭐<br>
+    `;
+  } else {
+    if (round === 1) {
+      round = 2;
+      render();
+    } else if (round === 2) {
+      round = 3;
+      render();
+    } else {
+      output.innerHTML = `
+        <b>🌙 那今天就先这样。</b><br>
+        你已经认真想过这件事了。<br>
+      `;
+    }
+  }
+}
+</script>
